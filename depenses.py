@@ -188,3 +188,52 @@ def menu_filtres(depenses):
         afficher_depenses(filtrer_par_montant(depenses, minimum, maximum))
     else:
         print("Choix invalide.")
+
+
+def montant_total(depenses):
+    total = 0
+    for d in depenses:
+        total = total + d["montant"]
+    return total
+
+
+def depense_moyenne(depenses):
+    if len(depenses) == 0:
+        return 0
+    return montant_total(depenses) / len(depenses)
+
+
+def depense_plus_elevee(depenses):
+    if len(depenses) == 0:
+        return None
+    plus_grande = depenses[0]
+    for d in depenses:
+        if d["montant"] > plus_grande["montant"]:
+            plus_grande = d
+    return plus_grande
+
+
+def total_par_categorie(depenses):
+    totaux = {}
+    for d in depenses:
+        if d["categorie"] in totaux:
+            totaux[d["categorie"]] += d["montant"]
+        else:
+            totaux[d["categorie"]] = d["montant"]
+    return totaux
+
+
+def afficher_statistiques(depenses):
+    if len(depenses) == 0:
+        print("Aucune depense.")
+        return
+    print("\n--- Statistiques ---")
+    print("Nombre de depenses :", len(depenses))
+    print("Total :", round(montant_total(depenses), 2), "$")
+    print("Moyenne :", round(depense_moyenne(depenses), 2), "$")
+    print("Plus grande depense :")
+    afficher_depense(depense_plus_elevee(depenses))
+    print("Total par categorie :")
+    totaux = total_par_categorie(depenses)
+    for categorie in totaux:
+        print(" ", categorie, ":", round(totaux[categorie], 2), "$")

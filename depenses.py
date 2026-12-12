@@ -98,3 +98,49 @@ def demander_numero(message):
         print("Il faut entrer un nombre.")
         texte = input(message)
     return int(texte)
+
+
+def supprimer_depense(depenses):
+    numero = demander_numero("Numero de la depense a supprimer : ")
+    i = rechercher_depense(depenses, numero)
+    if i == -1:
+        print("Cette depense n'existe pas.")
+    else:
+        depenses.pop(i)
+        print("Depense supprimee.")
+
+
+def modifier_depense(depenses):
+    numero = demander_numero("Numero de la depense a modifier : ")
+    i = rechercher_depense(depenses, numero)
+    if i == -1:
+        print("Cette depense n'existe pas.")
+        return
+    d = depenses[i]
+    afficher_depense(d)
+    print("Laissez vide pour garder l'ancienne valeur.")
+
+    montant = input("Nouveau montant : ")
+    if montant != "":
+        try:
+            if float(montant) > 0:
+                d["montant"] = float(montant)
+        except ValueError:
+            print("Montant invalide, il n'est pas modifie.")
+
+    categorie = input("Nouvelle categorie : ")
+    if categorie != "":
+        d["categorie"] = categorie
+
+    date = input("Nouvelle date : ")
+    if date != "":
+        if date_valide(date):
+            d["date"] = date
+        else:
+            print("Date invalide, elle n'est pas modifiee.")
+
+    description = input("Nouvelle description : ")
+    if description != "":
+        d["description"] = description
+
+    print("Depense modifiee.")

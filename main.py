@@ -2,6 +2,7 @@
 
 import utilisateur
 import depenses
+import persistance
 
 
 def afficher_menu():
@@ -33,11 +34,21 @@ def menu_profil(profil):
         print("Choix invalide.")
 
 
+def sauvegarder(profil, liste):
+    persistance.sauvegarder_utilisateur(profil)
+    persistance.sauvegarder_depenses(liste)
+
+
 def main():
-    profil = {}
-    liste = []
-    print("Bienvenue ! Commencez par creer votre profil.")
-    utilisateur.saisir_utilisateur(profil)
+    # chargement automatique au demarrage
+    profil = persistance.charger_utilisateur()
+    liste = persistance.charger_depenses()
+
+    if len(profil) == 0:
+        print("Bienvenue ! Commencez par creer votre profil.")
+        utilisateur.saisir_utilisateur(profil)
+    else:
+        print("Bonjour", profil["prenom"], "!")
 
     choix = ""
     while choix != "0":
@@ -66,9 +77,11 @@ def main():
         elif choix == "8":
             depenses.afficher_statistiques(liste)
         elif choix == "9":
-            print("La sauvegarde n'est pas encore disponible.")
+            sauvegarder(profil, liste)
+            print("Donnees sauvegardees.")
         elif choix == "0":
-            print("Au revoir !")
+            sauvegarder(profil, liste)
+            print("Donnees sauvegardees. Au revoir !")
         else:
             print("Choix invalide, entrez un nombre entre 0 et 9.")
 

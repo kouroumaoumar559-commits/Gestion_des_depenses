@@ -2,6 +2,8 @@
 # Execution : python tests.py
 
 import os
+import builtins
+import utilisateur
 import depenses
 import persistance
 
@@ -55,6 +57,38 @@ f.write("{ pas du json")
 f.close()
 print("Test 8 :", persistance.charger_depenses("abime.json") == [])
 os.remove("abime.json")
+
+# Tests du profil utilisateur : on remplace input() par une liste de reponses
+reponses = []
+
+
+def faux_input(message):
+    return reponses.pop(0)
+
+
+input_original = builtins.input
+builtins.input = faux_input
+
+# Test 9 : saisie avec erreurs (prenom vide, age en lettres, courriel sans @)
+profil = {}
+reponses = ["", "Nadine", "Nadou", "vingt", "20", "nadine", "nadine@email.com"]
+utilisateur.saisir_utilisateur(profil)
+print("Test 9 :", profil == {"prenom": "Nadine", "nom": "Nadou", "age": 20,
+                             "courriel": "nadine@email.com"})
+
+# Test 10 : modification de l'age seulement (Entree garde les autres valeurs)
+reponses = ["", "", "21", ""]
+utilisateur.modifier_utilisateur(profil)
+print("Test 10 :", profil["age"] == 21 and profil["prenom"] == "Nadine")
+
+# Test 11 : modifier un profil vide oblige a le saisir
+profil2 = {}
+reponses = ["Ali", "Kone", "25", "ali@email.com"]
+utilisateur.modifier_utilisateur(profil2)
+print("Test 11 :", profil2["prenom"] == "Ali")
+
+builtins.input = input_original
+utilisateur.afficher_utilisateur(profil)
 
 # Statistiques affichees pour verifier a l'oeil
 depenses.afficher_statistiques(liste)

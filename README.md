@@ -14,7 +14,7 @@ Les donnees sont sauvegardees dans le fichier `donnees.json`.
 - `utilisateur.py` : profil de l'utilisateur (dictionnaire)
 - `depenses.py` : gestion des depenses (liste de dictionnaires)
 - `persistance.py` : sauvegarde et lecture du profil et des dépenses (JSON)
-- `tests.py` : quelques tests (`python tests.py`, chaque test doit afficher True)
+- `tests.py` : tests automatiques des 3 modules (`python tests.py`, chaque test doit afficher True)
 - `donnees_exemple.json` : exemple de fichier de donnees
 
 ## Scenarios de tests manuels (menu)

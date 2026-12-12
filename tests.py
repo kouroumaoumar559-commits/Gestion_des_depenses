@@ -49,5 +49,12 @@ os.remove("test.json")
 print("Test 7 :", persistance.charger_utilisateur("inexistant.json") == {}
       and persistance.charger_depenses("inexistant.json") == [])
 
+# Test 8 : fichier JSON abime
+f = open("abime.json", "w")
+f.write("{ pas du json")
+f.close()
+print("Test 8 :", persistance.charger_depenses("abime.json") == [])
+os.remove("abime.json")
+
 # Statistiques affichees pour verifier a l'oeil
 depenses.afficher_statistiques(liste)

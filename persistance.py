@@ -16,6 +16,9 @@ def lire_fichier(fichier):
         return donnees
     except FileNotFoundError:
         return {"utilisateur": {}, "depenses": []}
+    except json.JSONDecodeError:
+        print("Le fichier", fichier, "est abime, on recommence avec des donnees vides.")
+        return {"utilisateur": {}, "depenses": []}
 
 
 def ecrire_fichier(donnees, fichier):

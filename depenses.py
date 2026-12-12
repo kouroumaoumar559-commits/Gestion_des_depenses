@@ -144,3 +144,47 @@ def modifier_depense(depenses):
         d["description"] = description
 
     print("Depense modifiee.")
+
+
+def filtrer_par_periode(depenses, debut, fin):
+    resultat = []
+    for d in depenses:
+        if d["date"] >= debut and d["date"] <= fin:
+            resultat.append(d)
+    return resultat
+
+
+def filtrer_par_categorie(depenses, categorie):
+    resultat = []
+    for d in depenses:
+        if d["categorie"].lower() == categorie.lower():
+            resultat.append(d)
+    return resultat
+
+
+def filtrer_par_montant(depenses, minimum, maximum):
+    resultat = []
+    for d in depenses:
+        if d["montant"] >= minimum and d["montant"] <= maximum:
+            resultat.append(d)
+    return resultat
+
+
+def menu_filtres(depenses):
+    print("\n1. Filtrer par periode")
+    print("2. Filtrer par categorie")
+    print("3. Filtrer par montant")
+    choix = input("Votre choix : ")
+    if choix == "1":
+        debut = saisir_date("Date de debut : ")
+        fin = saisir_date("Date de fin : ")
+        afficher_depenses(filtrer_par_periode(depenses, debut, fin))
+    elif choix == "2":
+        categorie = input("Categorie : ")
+        afficher_depenses(filtrer_par_categorie(depenses, categorie))
+    elif choix == "3":
+        minimum = saisir_montant("Montant minimum : ")
+        maximum = saisir_montant("Montant maximum : ")
+        afficher_depenses(filtrer_par_montant(depenses, minimum, maximum))
+    else:
+        print("Choix invalide.")

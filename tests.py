@@ -1,7 +1,9 @@
 # Quelques tests des fonctions du projet
 # Execution : python tests.py
 
+import os
 import depenses
+import persistance
 
 liste = []
 depenses.ajouter_depense(liste, 45.5, "Transport", "2026-12-01", "Essence")
@@ -34,6 +36,18 @@ print("Test 5b :", round(depenses.depense_moyenne(liste), 2) == 52.69
       and depenses.depense_plus_elevee(liste)["numero"] == 2
       and depenses.total_par_categorie(liste)["Alimentation"] == 150.0
       and depenses.depense_plus_elevee([]) is None)
+
+# Test 6 : sauvegarde puis chargement
+profil = {"prenom": "Nadine", "nom": "Nadou", "age": 20, "courriel": "nadine@email.com"}
+persistance.sauvegarder_utilisateur(profil, "test.json")
+persistance.sauvegarder_depenses(liste, "test.json")
+print("Test 6 :", persistance.charger_utilisateur("test.json") == profil
+      and persistance.charger_depenses("test.json") == liste)
+os.remove("test.json")
+
+# Test 7 : fichier absent
+print("Test 7 :", persistance.charger_utilisateur("inexistant.json") == {}
+      and persistance.charger_depenses("inexistant.json") == [])
 
 # Statistiques affichees pour verifier a l'oeil
 depenses.afficher_statistiques(liste)
